@@ -1,0 +1,31 @@
+schema_version: "1"
+policy_id: framework-fastapi
+version: 1.0.0
+layer: framework
+rules:
+  - rule_id: ARC-DUPLICATE-ROUTE
+    name: Duplicate FastAPI route
+    category: ARC
+    severity: MEDIUM
+    blocking: false
+    description: Review duplicate HTTP methods and equivalent static route patterns within a FastAPI app.
+    scope: [Python]
+    check_method: static
+    tool: architecture
+    auto_fix: NEVER
+    remediation: Confirm the intended handler and remove or rename conflicting registrations after reviewing request and OpenAPI compatibility.
+    verification: Verify the route table, HTTP behavior and OpenAPI contract using the target framework version.
+    references: []
+  - rule_id: CFG-CORS-WILDCARD
+    name: Credentialed CORS with wildcard origins
+    category: CFG
+    severity: HIGH
+    blocking: false
+    description: Review credentialed FastAPI CORS middleware configured with wildcard origins.
+    scope: [Python]
+    check_method: static
+    tool: architecture
+    auto_fix: NEVER
+    remediation: Configure explicit trusted origins and enable credentials only when required.
+    verification: Verify allowed and rejected origins and credentialed requests.
+    references: []

@@ -1,0 +1,18 @@
+schema_version: "1"
+policy_id: framework-python-env
+version: 1.0.0
+layer: framework
+rules:
+  - rule_id: CFG-003
+    name: Environment template consistency
+    category: CFG
+    severity: MEDIUM
+    blocking: false
+    description: Review conflicting literal defaults or duplicate keys in checked-in environment examples.
+    scope: [python]
+    check_method: static
+    tool: configuration-consistency
+    auto_fix: NEVER
+    remediation: Compare the intended deployment profile and synchronize the code and template when appropriate.
+    verification: Run the confirmed configuration variants and recheck the example template.
+    references: []

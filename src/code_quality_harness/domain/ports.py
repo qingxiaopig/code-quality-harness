@@ -1,0 +1,13 @@
+from typing import Protocol
+
+from code_quality_harness.domain.models import Task, TaskEvent
+
+
+class TaskStore(Protocol):
+    def create(self, task: Task, event: TaskEvent) -> None: ...
+
+    def get(self, task_id: str) -> Task: ...
+
+    def update(self, task: Task, event: TaskEvent, expected_version: int) -> None: ...
+
+    def events(self, task_id: str) -> list[TaskEvent]: ...

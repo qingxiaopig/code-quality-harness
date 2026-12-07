@@ -1,0 +1,315 @@
+{
+  "$defs": {
+    "Layer": {
+      "enum": [
+        "common",
+        "language",
+        "framework",
+        "repository",
+        "project_override"
+      ],
+      "title": "Layer",
+      "type": "string"
+    },
+    "PolicyException": {
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Exception Id",
+          "type": "string"
+        },
+        "rule_id": {
+          "pattern": "^[A-Z]{3}-[A-Z0-9][A-Z0-9-]{0,63}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "target_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "scope": {
+          "items": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Scope",
+          "type": "array"
+        },
+        "reason": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "approver": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Approver",
+          "type": "string"
+        },
+        "approval_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "starts_at": {
+          "format": "date-time",
+          "title": "Starts At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exception_id",
+        "rule_id",
+        "target_id",
+        "scope",
+        "reason",
+        "approver",
+        "approval_id",
+        "starts_at",
+        "expires_at"
+      ],
+      "title": "PolicyException",
+      "type": "object"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "pattern": "^[A-Z]{3}-[A-Z0-9][A-Z0-9-]{0,63}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "LIC",
+            "SEC",
+            "PRI",
+            "GEN",
+            "CFG",
+            "ARC",
+            "NAM",
+            "QUA",
+            "DEP",
+            "TST",
+            "DOC",
+            "REL",
+            "ERR",
+            "PERF",
+            "RMV",
+            "BND"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "INFO",
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "blocking": {
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "description": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "scope": {
+          "items": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Scope",
+          "type": "array"
+        },
+        "check_method": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Check Method",
+          "type": "string"
+        },
+        "tool": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "auto_fix": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Auto Fix",
+          "type": "string"
+        },
+        "remediation": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Remediation",
+          "type": "string"
+        },
+        "verification": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Verification",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "waivable": {
+          "default": false,
+          "title": "Waivable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rule_id",
+        "name",
+        "category",
+        "severity",
+        "blocking",
+        "description",
+        "scope",
+        "check_method",
+        "tool",
+        "auto_fix",
+        "remediation",
+        "verification",
+        "references"
+      ],
+      "title": "Rule",
+      "type": "object"
+    },
+    "RuleInheritance": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "pattern": "^[A-Z]{3}-[A-Z0-9][A-Z0-9-]{0,63}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "extends": {
+          "pattern": "^[A-Z]{3}-[A-Z0-9][A-Z0-9-]{0,63}$",
+          "title": "Extends",
+          "type": "string"
+        },
+        "overrides": {
+          "additionalProperties": true,
+          "title": "Overrides",
+          "type": "object"
+        }
+      },
+      "required": [
+        "rule_id",
+        "extends"
+      ],
+      "title": "RuleInheritance",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "policy_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "title": "Version",
+      "type": "string"
+    },
+    "layer": {
+      "$ref": "#/$defs/Layer"
+    },
+    "target_id": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Id"
+    },
+    "rules": {
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Rule"
+          },
+          {
+            "$ref": "#/$defs/RuleInheritance"
+          }
+        ]
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "exceptions": {
+      "items": {
+        "$ref": "#/$defs/PolicyException"
+      },
+      "title": "Exceptions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "policy_id",
+    "version",
+    "layer",
+    "rules"
+  ],
+  "title": "PolicyDocument",
+  "type": "object"
+}

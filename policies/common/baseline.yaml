@@ -1,0 +1,230 @@
+# Harness example policy. Validate against the requirements of the selected project.
+schema_version: "1"
+policy_id: common-baseline
+version: 1.0.0
+layer: common
+rules:
+  - rule_id: "LIC-001"
+    name: "LICENSE file"
+    category: "LIC"
+    severity: "HIGH"
+    blocking: true
+    description: "Record the declared repository license."
+    scope: []
+    check_method: "review"
+    tool: "license_inventory"
+    auto_fix: "NEVER"
+    remediation: "Review the declared license and approved distribution terms."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: false
+  - rule_id: "SEC-001"
+    name: "Committed credentials"
+    category: "SEC"
+    severity: "HIGH"
+    blocking: true
+    description: "Review detected credential findings before release."
+    scope: []
+    check_method: "review"
+    tool: "secret_scan"
+    auto_fix: "NEVER"
+    remediation: "Remove exposed values and coordinate credential rotation."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: false
+  - rule_id: "PRI-001"
+    name: "Personal data in fixtures"
+    category: "PRI"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review fixtures for personal information."
+    scope: []
+    check_method: "review"
+    tool: "privacy_review"
+    auto_fix: "NEVER"
+    remediation: "Use synthetic fixture records."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "GEN-001"
+    name: "Environment portability"
+    category: "GEN"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Identify assumptions about local paths and service instances."
+    scope: []
+    check_method: "review"
+    tool: "portability_review"
+    auto_fix: "NEVER"
+    remediation: "Move deployment-specific values into configuration."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "CFG-001"
+    name: "External endpoint configuration"
+    category: "CFG"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Identify service addresses embedded in code."
+    scope: []
+    check_method: "review"
+    tool: "config_review"
+    auto_fix: "NEVER"
+    remediation: "Provide a configurable endpoint with an example value."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "ARC-001"
+    name: "Module boundaries"
+    category: "ARC"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review cross-module responsibilities and dependencies."
+    scope: []
+    check_method: "review"
+    tool: "module_review"
+    auto_fix: "NEVER"
+    remediation: "Document and enforce module boundaries."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "NAM-001"
+    name: "Consistent naming"
+    category: "NAM"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review inconsistent public names within the project."
+    scope: []
+    check_method: "review"
+    tool: "naming_review"
+    auto_fix: "NEVER"
+    remediation: "Follow the project naming convention."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "QUA-001"
+    name: "Duplicate logic"
+    category: "QUA"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Identify repeated implementation for review."
+    scope: []
+    check_method: "review"
+    tool: "quality_review"
+    auto_fix: "NEVER"
+    remediation: "Consolidate duplication where behavior can be preserved."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "DEP-001"
+    name: "Dependency inventory"
+    category: "DEP"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Identify declared direct dependencies."
+    scope: []
+    check_method: "review"
+    tool: "dependency_inventory"
+    auto_fix: "NEVER"
+    remediation: "Document dependency sources and ownership."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "TST-001"
+    name: "Test coverage of changes"
+    category: "TST"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Identify tests associated with public behavior."
+    scope: []
+    check_method: "review"
+    tool: "test_inventory"
+    auto_fix: "NEVER"
+    remediation: "Add relevant tests where coverage is missing."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "DOC-001"
+    name: "Usage documentation"
+    category: "DOC"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review whether a contributor can start locally."
+    scope: []
+    check_method: "review"
+    tool: "documentation_review"
+    auto_fix: "NEVER"
+    remediation: "Document prerequisites and basic usage."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "REL-001"
+    name: "Release review"
+    category: "REL"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Verify required release evidence is available for review."
+    scope: []
+    check_method: "review"
+    tool: "release_review"
+    auto_fix: "NEVER"
+    remediation: "Collect release evidence and approval records."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "LIC-002"
+    name: "Third-party notices"
+    category: "LIC"
+    severity: "HIGH"
+    blocking: true
+    description: "Review redistributable third-party components and notices."
+    scope: []
+    check_method: "review"
+    tool: "notice_review"
+    auto_fix: "NEVER"
+    remediation: "Retain required notices for reviewed components."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: false
+  - rule_id: "SEC-002"
+    name: "Sensitive logs"
+    category: "SEC"
+    severity: "HIGH"
+    blocking: true
+    description: "Review code paths that log potentially sensitive data."
+    scope: []
+    check_method: "review"
+    tool: "logging_review"
+    auto_fix: "NEVER"
+    remediation: "Limit output to approved, sanitized fields."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: false
+  - rule_id: "CFG-002"
+    name: "Configuration example"
+    category: "CFG"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review configuration examples for safe defaults."
+    scope: []
+    check_method: "review"
+    tool: "config_review"
+    auto_fix: "NEVER"
+    remediation: "Use placeholders and local example settings."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "DOC-002"
+    name: "Contribution instructions"
+    category: "DOC"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review project contribution instructions."
+    scope: []
+    check_method: "review"
+    tool: "documentation_review"
+    auto_fix: "NEVER"
+    remediation: "Document the contribution workflow."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true

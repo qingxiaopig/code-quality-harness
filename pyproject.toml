@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-quality-harness"
+version = "0.1.0"
+description = "Deterministic repository profiling, auditing, refactoring and release-readiness harness."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "The Code Quality Harness Authors" }]
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2,<3", "PyYAML>=6,<7", "jsonschema>=4,<5", "packaging>=23"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/qingxiaopig/code-quality-harness"
+Issues = "https://github.com/qingxiaopig/code-quality-harness/issues"
+
+[project.optional-dependencies]
+audit = ["bandit>=1.9,<2"]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1", "mypy>=1.13,<2", "types-PyYAML>=6,<7", "types-jsonschema"]
+
+[project.scripts]
+cqh = "code_quality_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["fixtures"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = [".cqh", ".dev-deps", ".venv"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true

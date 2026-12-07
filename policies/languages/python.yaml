@@ -1,0 +1,62 @@
+# Harness example policy. Validate against the requirements of the selected project.
+schema_version: "1"
+policy_id: language-python
+version: 1.0.0
+layer: language
+rules:
+  - rule_id: "NAM-101"
+    name: "Python package naming"
+    category: "NAM"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review Python import package names."
+    scope: ["python"]
+    check_method: "review"
+    tool: "python_ast"
+    auto_fix: "NEVER"
+    remediation: "Apply the project Python naming convention."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "QUA-101"
+    name: "Python lint findings"
+    category: "QUA"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review Python lint reports."
+    scope: ["python"]
+    check_method: "review"
+    tool: "ruff"
+    auto_fix: "NEVER"
+    remediation: "Review and address relevant lint findings."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "DEP-101"
+    name: "Python dependency declarations"
+    category: "DEP"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review Python dependency metadata."
+    scope: ["python"]
+    check_method: "review"
+    tool: "dependency_inventory"
+    auto_fix: "NEVER"
+    remediation: "Declare dependencies in supported metadata."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "TST-101"
+    name: "Python test discovery"
+    category: "TST"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review discoverable Python tests."
+    scope: ["python"]
+    check_method: "review"
+    tool: "pytest"
+    auto_fix: "NEVER"
+    remediation: "Place tests where the configured runner finds them."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true

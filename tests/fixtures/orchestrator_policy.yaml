@@ -1,0 +1,18 @@
+schema_version: "1"
+policy_id: fixture-baseline
+version: 1.0.0
+layer: common
+rules:
+  - rule_id: CFG-001
+    name: Endpoint configuration
+    category: CFG
+    severity: HIGH
+    blocking: true
+    description: Deployment must be able to supply its endpoint.
+    scope: []
+    check_method: review
+    tool: configuration_review
+    auto_fix: NEVER
+    remediation: Read the endpoint from a configurable setting.
+    verification: Run the endpoint override test and retain a maintainer review.
+    references: []

@@ -1,0 +1,62 @@
+# Harness example policy. Validate against the requirements of the selected project.
+schema_version: "1"
+policy_id: language-java
+version: 1.0.0
+layer: language
+rules:
+  - rule_id: "NAM-201"
+    name: "Java package naming"
+    category: "NAM"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review Java package names."
+    scope: ["java"]
+    check_method: "review"
+    tool: "java_source"
+    auto_fix: "NEVER"
+    remediation: "Apply the project Java naming convention."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "QUA-201"
+    name: "Java static checks"
+    category: "QUA"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review static analysis findings for Java sources."
+    scope: ["java"]
+    check_method: "review"
+    tool: "java_source"
+    auto_fix: "NEVER"
+    remediation: "Resolve findings after checking their context."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "DEP-201"
+    name: "Maven dependency declarations"
+    category: "DEP"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review direct Maven dependency declarations."
+    scope: ["java"]
+    check_method: "review"
+    tool: "maven_manifest"
+    auto_fix: "NEVER"
+    remediation: "Declare direct dependencies in the relevant module."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
+  - rule_id: "TST-201"
+    name: "Maven test discovery"
+    category: "TST"
+    severity: "MEDIUM"
+    blocking: false
+    description: "Review Maven test discovery."
+    scope: ["java"]
+    check_method: "review"
+    tool: "maven_surefire"
+    auto_fix: "NEVER"
+    remediation: "Place tests in the configured module test directories."
+    verification: "Review the supporting evidence."
+    references: []
+    waivable: true
